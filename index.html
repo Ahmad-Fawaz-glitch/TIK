@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+
+<html lang="sq">
+<head>
+    <!-- Karakteret qe suportojne shkronjat shqipe si ë dhe ç -->
+    <meta charset="UTF-8">
+    <!-- Kjo e ben faqen te duket mire edhe ne celular (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titulli qe del lart ne tabin e Chrome -->
+    <title>MadiBurger - Porosit Burgerin Tend!</title>
+    
+    <!-- NENTEMA 2: CSS DHE NGJYRAT -->
+    <style>
+        /* Importimi i nje lloji shkrimi modern nga Google i quajtur Poppins */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        /* Rregullimi i gjithe trupit te faqes (Puna e Jonit) */
+        body {
+            font-family: 'Poppins', sans-serif; /* Perdor shkrimin Poppins */
+            margin: 0; /* Heq hapesirat anesore bazike */
+            padding: 0; /* Heq hapesirat e brendshme bazike */
+            background-color: #fdfaf6; /* Sfondi i faqes ngjyre kremi e lehte */
+            color: #333; /* Ngjyra e shkronjave (gri e erret) */
+        }
+
+        /* Koka e faqes (Menuja e zeze/kuqe lart) */
+        header {
+            background-color: #ff4742; /* Ngjyre e kuqe qe ndjell oreksin */
+            color: white; /* Shkronjat e bardha */
+            padding: 15px 30px; /* Hapesira lart-poshte dhe majtas-djathtas */
+            display: flex; /* E ben menune te shtrihet ne nje rresht */
+            justify-content: space-between; /* Ndane logon nga linket */
+            align-items: center; /* I vendos ne mes vertikalisht */
+            flex-wrap: wrap; /* Lejon qe menuja te dale ne rresht te ri ne celular */
+        }
+
+        /* Titulli i logos ne Header */
+        header h1 {
+            margin: 0; /* Heq hapesiren e tepert */
+            font-size: 32px; /* Madhesia e shkronjave te logos */
+        }
+
+        /* Linket tek menuja lart */
+        nav a {
+            color: white; /* Shkronja te bardha */
+            text-decoration: none; /* Heq vizen poshte linkut */
+            margin-left: 20px; /* Le hapesire mes linkeve */
+            font-weight: 600; /* E ben shkrimin pak te trashe */
+        }
+
+        /* Cfare ndodh kur kalon mausin siper linkut */
+        nav a:hover {
+            text-decoration: underline; /* Shton vize poshte kur kalon mausin */
+        }
+
+        /* Seksioni kryesor (Hero Image me sfond te verdhe) */
+        .hero {
+            text-align: center; /* Qendrezon tekstin */
+            padding: 50px 20px; /* Hapesira brenda */
+            background-color: #ffb800; /* Sfondi i verdhe si djathi Cheddar */
+        }
+
+        /* Fotoja e burgerit ne seksionin kryesor */
+        .hero img {
+            width: 100%; /* Merr gjithe gjeresine qe i lejohet */
+            max-width: 400px; /* Por nuk behet me e madhe se 400 piksel */
+            border-radius: 15px; /* I ben cepat e fotos te rrumbullaketa */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* I jep nje hije fotos */
+            margin: 20px 0; /* Hapesire lart dhe poshte fotos */
+        }
+
+        /* NENTEMA 6: Dizajni i Tabeles */
+        table {
+            width: 90%; /* Gjeresia e tabeles */
+            max-width: 800px; /* Nuk rritet me shume se 800px ne pc */
+            margin: 30px auto; /* E vendos tabelen ne qender te ekranit */
+            border-collapse: collapse; /* Heq vizat e dyfishta mes qelizave */
+            background-color: white; /* Sfond i bardhe per tabelen */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Hije e lehte per tabelen */
+        }
+
+        /* Qelizat e tabeles dhe koka e saj */
+        th, td {
+            padding: 15px; /* Hapesira brenda qelizes */
+            border-bottom: 1px solid #ddd; /* Vize gri poshte cdo rreshti */
+            text-align: left; /* Teksti nis nga e majta */
+        }
+
+        /* Koka e tabeles (Titujt) */
+        th {
+            background-color: #333; /* Sfond i zi */
+            color: #ffb800; /* Tekst i verdhe */
+            font-size: 18px; /* Shkronja me te medha */
+        }
+
+        /* Klase per te ngjyrosur cmimin */
+        .cmimi {
+            color: #ff4742; /* Ngjyre e kuqe per cmimin */
+            font-weight: bold; /* Shkrim i trashe */
+        }
+
+        /* NENTEMA 7: Dizajni i Formularit dhe Kutia e Porosive te Reja */
+        .form-container {
+            width: 90%; /* Gjeresia ne celular */
+            max-width: 800px; /* Gjeresia maksimale ne PC (e rritur per grid-in) */
+            margin: 40px auto; /* E vendos ne mes te faqes */
+            background-color: white; /* Sfond i bardhe */
+            padding: 30px; /* Hapesira brenda formes */
+            border-radius: 15px; /* Cepa te rrumbullakosur */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Hije e formes */
+        }
+
+        /* Grid-i per te rreshtuar artikujt e menusë bukur */
+        .produkt-selektor-grid {
+            display: grid; /* Aktivizon teknologjine Grid */
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Rreshtim automatik sipas ekranit */
+            gap: 20px; /* Hapesira mes kartave te produkteve */
+            margin-bottom: 30px; /* Hapesire poshte grid-it */
+        }
+
+        /* Karta individuale e cdo produkti brenda formularit */
+        .produkt-kart {
+            border: 2px solid #f1f1f1; /* Kornize e lehte */
+            border-radius: 10px; /* Cepat e rrumbullakosur */
+            padding: 15px; /* Hapesira e brendshme */
+            text-align: center; /* Qendrezon tekstin */
+            background-color: #fafafa; /* Sfond pak me i ndryshe */
+            transition: 0.2s; /* Efekt i lehte tranzicioni */
+        }
+
+        /* Kur kalojme mausin mbi nje karte produkti */
+        .produkt-kart:hover {
+            border-color: #ffb800; /* Ndryshon ngjyra ne te verdhe */
+            background-color: #fffdf5; /* Behet me e ndritshme */
+        }
+
+        /* Titujt e produkteve te vogla */
+        .produkt-kart h4 {
+            margin: 0 0 5px 0; /* Rregullimi i distancave */
+            font-size: 16px; /* Madhesia e shkrimit */
+        }
+
+        /* Çmimi i shfaqur te kartat */
+        .produkt-kart .cmim-etikete {
+            font-size: 14px;
+            color: #ff4742;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Stilimi i kutise ku shkruhet sasia */
+        .input-sasi {
+            width: 70px; /* Gjeresia e kutise */
+            padding: 8px; /* Hapesira brenda */
+            text-align: center; /* Qendron numri ne mes */
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Kutite standarde te inputeve si telefoni dhe adresa */
+        input[type="text"], textarea {
+            width: 100%; /* Mbush gjithe gjeresine e formes */
+            padding: 12px; /* Hapesira e brendshme per te shkruar */
+            margin: 10px 0 20px 0; /* Hapesire lart dhe poshte kutive */
+            border: 1px solid #ccc; /* Vize gri rreth kutise */
+            border-radius: 5px; /* Cepa te lehte te rrumbullaket */
+            font-family: 'Poppins', sans-serif; /* Fonti per tekstin brenda */
+            box-sizing: border-box; /* Ndihmon qe mos te dale jashte formes */
+        }
+
+        /* Kutia e shfaqjes se Fatures ne kohe reale */
+        .fatura-box {
+            background-color: #fff5f5; /* Sfond i kuqremt i lehte */
+            border-left: 5px solid #ff4742; /* Vize e kuqe anash */
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* Rreshtat e fatures (Nentotali, Ulja, Totali) */
+        .fatura-rresht {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        /* Rreshti i totalit kryesor */
+        .fatura-total {
+            border-top: 2px dashed #ff4742; /* Vize e nderprere */
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: 800; /* Shkrim i trashe */
+            font-size: 20px;
+            color: #ff4742;
+        }
+
+        /* Njoftimi i ofertes per 10% ulje */
+        .oferta-banner {
+            background-color: #e6f9ec; /* Sfond i gjelber i lehte */
+            border: 1px dashed #28a745; /* Kornize e gjelber */
+            color: #28a745; /* Tekst i gjelber */
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Dizajni i butonit kryesor te porosise */
+        button {
+            background-color: #ff4742; /* Ngjyre e kuqe */
+            color: white; /* Tekst i bardhe */
+            border: none; /* Heq vizen rreth butonit */
+            padding: 15px 30px; /* E ben butonin me te madh */
+            font-size: 18px; /* Shkronja te medha */
+            font-weight: bold; /* Shkrim i trashe */
+            border-radius: 5px; /* Cepa te rrumbullaket */
+            cursor: pointer; /* Kthen mausin ne dore kur i afrohesh */
+            width: 100%; /* Butoni shtrihet sa gjithe forma */
+            transition: 0.3s; /* Efekt i ngadalte kur kalon mausin */
+            box-shadow: 0 4px 6px rgba(255, 71, 66, 0.3); /* Hije e bukur per butonin */
+        }
+
+        /* Cfare ndodh kur kalon mausin siper butonit */
+        button:hover {
+            background-color: #d1302b; /* Behet e kuqe me e erret */
+        }
+
+        /* Dizajni per Kutine e Mesazhit qe zevendeson "Alert-in" */
+        .modal-sfondi {
+            display: none; /* Ne fillim eshte e fshehur */
+            position: fixed; /* Rri fikse ne ekran edhe po zbrite poshte */
+            top: 0; left: 0; width: 100%; height: 100%; /* Zë gjithë ekranin */
+            background-color: rgba(0,0,0,0.6); /* Sfond i zi gjysme i tejdukshme */
+            z-index: 1000; /* Del mbi gjithcka tjeter */
+            justify-content: center; /* Ne qender horizontalisht */
+            align-items: center; /* Ne qender vertikalisht */
+        }
+
+        /* Vete kutia e bardhe e mesazhit */
+        .modal-kutia {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Butoni i mbylljes brenda kutise se mesazhit */
+        .btn-mbyll {
+            background-color: #333;
+            margin-top: 20px;
+            width: auto; /* Nuk merr gjithe vendin */
+            padding: 10px 20px;
+            box-shadow: none;
+        }
+
+        /* Pjesa e fundit e faqes (Footer) */
+        footer {
+            background-color: #333; /* Sfond i zi */
+            color: white; /* Tekst i bardhe */
+            text-align: center; /* Tekst ne mes */
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Nje klase per te theksuar titujt ne mes te faqes */
+        .titull-seksioni {
+            text-align: center;
+            color: #ff4742;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menuja Kryesore (Koka e Faqes) -->
+    <header>
+        <h1>🍔 MadiBurger</h1>
+        <nav>
+            <!-- Linket per te zbutur poshte tek seksionet e ndryshme (#) -->
+            <a href="#menuja">Menuja</a>
+            <a href="#rreth-nesh">Përbërësit</a>
+            <a href="#porosit">Porosit Tani</a>
+        </nav>
+    </header>
+
+    <!-- NENTEMA 5: Imazhe dhe Link-e (Puna e Mateusit) -->
+    <div class="hero">
+        <h2>Shija më e mirë në Tiranë!</h2>
+        <!-- Vendosja e fotos. 'src' eshte adresa e fotos, 'alt' eshte teksti nese foto s'hapet -->
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop" alt="Burger i shijshem">
+        
+        <!-- NENTEMA 3: Formatimi i tekstit (b, i, u) - Puna e Sejdit -->
+        <p>Ne ofrojmë burgerat më <b>të freskët</b>, me mish <i>100% viçi</i> dhe salca <u>të veçanta</u>.</p>
+    </div>
+
+    <!-- NENTEMA 6: Tabelat (Puna e Erlinit) -->
+    <h2 id="menuja" class="titull-seksioni">Menuja Jonë</h2>
+    <table>
+        <!-- 'tr' eshte Rreshti i tabeles (Table Row) -->
+        <tr>
+            <!-- 'th' eshte koka e tabeles (Table Head) -->
+            <th>Produkti</th>
+            <th>Përshkrimi</th>
+            <th>Çmimi</th>
+        </tr>
+        <tr>
+            <!-- 'td' eshte qeliza me te dhena (Table Data) -->
+            <td><b>Madi Classic</b></td>
+            <td>Mish viçi, djathë cheddar, sallatë, salcë shtëpie.</td>
+            <td class="cmimi">350 Lekë</td>
+        </tr>
+        <tr>
+            <td><b>Double Trouble</b></td>
+            <td>Dy qofte, proshutë krudo, qepë e karamelizuar.</td>
+            <td class="cmimi">500 Lekë</td>
+        </tr>
+        <tr>
+            <td><b>Madi Veggie</b></td>
+            <td><i>(Opsion per Vegjetariane)</i> Qofte me perime, domate.</td>
+            <td class="cmimi">300 Lekë</td>
+        </tr>
+        <!-- Kemi shtuar pjesen e Pijeve dhe Ekstrave ne tabele -->
+        <tr>
+            <td><b>Ekstra: Patate të Skuqura</b></td>
+            <td>Patate të skuqura krokante të spërkatura me kripë deti.</td>
+            <td class="cmimi">150 Lekë</td>
+        </tr>
+        <tr>
+            <td><b>Ekstra: Onion Rings</b></td>
+            <td>Unaza qepësh të skuqura, super krokante.</td>
+            <td class="cmimi">150 Lekë</td>
+        </tr>
+        <tr>
+            <td><b>Pije: Coca-Cola</b></td>
+            <td>Coca-Cola klasike e ftohtë akull (Kanoçe).</td>
+            <td class="cmimi">100 Lekë</td>
+        </tr>
+        <tr>
+            <td><b>Pije: Fanta</b></td>
+            <td>Fanta Portokall e ëmbël dhe freskuese (Kanoçe).</td>
+            <td class="cmimi">100 Lekë</td>
+        </tr>
+        <tr>
+            <td><b>Pije: Ujë</b></td>
+            <td>Ujë natyral i ftohtë (Shishe).</td>
+            <td class="cmimi">50 Lekë</td>
+        </tr>
+    </table>
+
+    <!-- NENTEMA 4: Listat e renditura dhe te parenditura (Puna e Besnikut) -->
+    <h2 id="rreth-nesh" class="titull-seksioni">Cilësia Jonë & Oferta</h2>
+    <div style="max-width: 800px; margin: 0 auto; padding: 0 20px;">
+        <!-- Kutia e madhe e ofertes speciale -->
+        <div class="oferta-banner" style="font-size: 16px; margin-top: 20px; border-width: 2px;">
+            🎉 OFERTË E VEÇANTË: Porosit mbi 1,500 Lekë (15 mijë lekë të vjetra) dhe fito menjëherë 10% ulje në faturën tënde! Ulja aplikohet automatikisht në formularin më poshtë.
+        </div>
+
+        <h3>Përbërësit (Listë e parenditur):</h3>
+        <!-- 'ul' do te thote Unordered List (Liste pa numra, me pika) -->
+        <ul>
+            <!-- 'li' do te thote List Item (Element i listes) -->
+            <li>Bukë briosh e pjekur çdo mëngjes</li>
+            <li>Mish viçi i zgjedhur i cilësisë së parë</li>
+            <li>Perime të freskëta bio nga fermerët e Tiranës</li>
+        </ul>
+
+        <h3>Si ta porosisni? (Listë e renditur):</h3>
+        <!-- 'ol' do te thote Ordered List (Liste me numra: 1, 2, 3...) -->
+        <ol>
+            <li>Zgjidhni sasinë për çdo produkt që dëshironi te formulari më poshtë.</li>
+            <li>Plotësoni numrin e telefonit dhe adresën tuaj të dërgimit.</li>
+            <li>Sistemi do të llogarisë automatikisht totalin dhe uljen 10% nëse e përfitoni.</li>
+            <li>Klikoni butonin "Dërgo Porosinë".</li>
+        </ol>
+    </div>
+
+    <!-- NENTEMA 7: Formularet (Puna e Ahmad) -->
+    <h2 id="porosit" class="titull-seksioni">Bëj Porosinë Tënde Këtu</h2>
+    <div class="form-container">
+        <!-- Hapja e formes -->
+        <form id="formaPorosise">
+            
+            <h3 style="color: #ff4742; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px; margin-top: 0;">1. Zgjidh Burgerat</h3>
+            <!-- Grid-i i burgerave ku klienti mund te marre sa te doje dhe te ndryshem -->
+            <div class="produkt-selektor-grid">
+                <!-- Karta e Madi Classic -->
+                <div class="produkt-kart">
+                    <h4>Madi Classic</h4>
+                    <div class="cmim-etikete">350 Lekë</div>
+                    <label for="sasi_classic">Sasia:</label>
+                    <!-- Eventi 'oninput' therrit funksionin 'llogaritTotalin()' ne menyre qe cmimi te ndryshoje sapo shkruhet numri -->
+                    <input type="number" id="sasi_classic" class="input-sasi" min="0" value="0" oninput="llogaritTotalin()">
+                </div>
+
+                <!-- Karta e Double Trouble -->
+                <div class="produkt-kart">
+                    <h4>Double Trouble</h4>
+                    <div class="cmim-etikete">500 Lekë</div>
+                    <label for="sasi_double">Sasia:</label>
+                    <input type="number" id="sasi_double" class="input-sasi" min="0" value="0" oninput="llogaritTotalin()">
+                </div>
+
+                <!-- Karta e Madi Veggie -->
+                <div class="produkt-kart">
+                    <h4>Madi Veggie</h4>
+                    <div class="cmim-etikete">300 Lekë</div>
+                    <label for="sasi_veggie">Sasia:</label>
+                    <input type="number" id="sasi_veggie" class="input-sasi" min="0" value="0" oninput="llogaritTotalin()">
+                </div>
+            </div>
+
+            <h3 style="color: #ff4742; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px;">2. Zgjidh Ekstrat (Mund t'i zgjedhësh të dyja)</h3>
+            <!-- Grid-i i ekstrave -->
+            <div class="produkt-selektor-grid">
+                <!-- Karta e Patateve -->
+                <div class="produkt-kart">
+                    <h4>Patate të Skuqura</h4>
+                    <div class="cmim-etikete">150 Lekë</div>
+                    <label for="sasi_patate">Sasia:</label>
+                    <input type="number" id="sasi_patate" class="input-sasi" min="0" value="0" oninput="llogaritTotalin()">
+                </div>
+
+                <!-- Karta e Onion Rings -->
+                <div class="produkt-kart">
+                    <h4>Onion Rings</h4>
+                    <div class="cmim-etikete">150 Lekë</div>
+                    <label for="sasi_onion">Sasia:</label>
+                    <input type="number" id="sasi_onion" class="input-sasi" min="0" value="0" oninput="llogaritTotalin()">
+                </div>
+            </div>
+
+            <h3 style="color: #ff4742; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px;">3. Zgjidh Pijet (Mund të zgjedhësh disa dhe të ndryshme)</h3>
+            <!-- Grid-i i pijeve -->
+            <div class="produkt-selektor-grid">
+                <!-- Karta e Coca-Coles -->
+                <div class="produkt-kart">
+                    <h4>Coca-Cola</h4>
+                    <div class="cmim-etikete">100 Lekë</div>
+                    <label for="sasi_cola">Sasia:</label>
+                    <input type="number" id="sasi_cola" class="input-sasi" min="0" value="0" oninput="llogaritTotalin()">
+                </div>
+
+                <!-- Karta e Fantes -->
+                <div class="produkt-kart">
+                    <h4>Fanta</h4>
+                    <div class="cmim-etikete">100 Lekë</div>
+                    <label for="sasi_fanta">Sasia:</label>
+                    <input type="number" id="sasi_fanta" class="input-sasi" min="0" value="0" oninput="llogaritTotalin()">
+                </div>
+
+                <!-- Karta e Ujit -->
+                <div class="produkt-kart">
+                    <h4>Ujë</h4>
+                    <div class="cmim-etikete">50 Lekë</div>
+                    <label for="sasi_uje">Sasia:</label>
+                    <input type="number" id="sasi_uje" class="input-sasi" min="0" value="0" oninput="llogaritTotalin()">
+                </div>
+            </div>
+
+            <h3 style="color: #ff4742; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px;">4. Të dhënat e Klientit</h3>
+            
+            <!-- Etiketa dhe kutia per Numrin e Telefonit -->
+            <label for="telefoni">Numri i Telefonit të Kontaktit:</label>
+            <input type="text" id="telefoni" placeholder="P.sh. +355 69 12 34 567">
+
+            <!-- Kutia e madhe per adresen (textarea) -->
+            <label for="adresa">Adresa e dërgimit në Tiranë:</label>
+            <textarea id="adresa" rows="3" placeholder="P.sh. Rruga Myslym Keta, Pallati..."></textarea>
+
+            <!-- Kutia e pageses dhe fatures dinamike -->
+            <div class="fatura-box">
+                <h4 style="margin-top: 0; color: #333; border-bottom: 1px solid #ffcccc; padding-bottom: 5px;">Përmbledhja e Pagesës</h4>
+                <div class="fatura-rresht">
+                    <span>Nëntotali:</span>
+                    <!-- Ketu do te vendoset shuma me ane te JavaScript -->
+                    <span id="fatura_nentotali">0 Lekë</span>
+                </div>
+                <!-- Ky rresht do te shfaqet me vlere vetem kur kalohet kufiri prej 1500 lekesh -->
+                <div class="fatura-rresht" style="color: #28a745; font-weight: bold;">
+                    <span>Ulja e përfituar (10%):</span>
+                    <span id="fatura_ulja">-0 Lekë</span>
+                </div>
+                <div class="fatura-rresht fatura-total">
+                    <span>Totali Përfundimtar:</span>
+                    <span id="fatura_totali">0 Lekë</span>
+                </div>
+            </div>
+
+            <!-- NENTEMA 1: Lidhja me JavaScript -->
+            <!-- Kur klikojme kete buton, therritet funksioni 'dergoPorosine()' ne JavaScript -->
+            <button type="button" onclick="dergoPorosine()">DËRGO POROSINË TANI</button>
+        </form>
+    </div>
+
+    <!-- Kutia e mesazhit qe do shfaqet me JavaScript (Ne vend te Alert-it) -->
+    <div id="KutiaMesazhit" class="modal-sfondi">
+        <div class="modal-kutia">
+            <!-- Ketu do te shfaqet teksti i mesazhit dhe fatura finale e porositur -->
+            <h3 id="titulliMesazhit" style="color: #ff4742;">Titulli</h3>
+            <div id="tekstiMesazhit" style="text-align: left; background-color: #fcfcfc; padding: 15px; border-radius: 8px; border: 1px solid #eee;">
+                Ketu do vendoset teksti i porosise...
+            </div>
+            <!-- Butoni per te mbyllur mesazhin -->
+            <button class="btn-mbyll" onclick="mbyllMesazhin()">Në rregull</button>
+        </div>
+    </div>
+
+    <!-- Fundi i faqes me te dhenat e shkolles suaj -->
+    <footer>
+        <p>&copy; 2026 MadiBurger.</p>
+        <p>Projekt shkollor në lëndën TIK 10. Realizuar nga Grupi i Ahmad (Ahmad, Joni, Sejdi, Besniku, Mateus, Erlini).</p>
+        <p>Shkolla e Mesme "Myslym Keta", Klasa X-2, Tiranë.</p>
+    </footer>
+
+    <!-- NENTEMA 1: Gjuha JavaScript (Truri i faqes) -->
+    <script>
+        // Vendosim cmimet e produkteve si variabla konstante (qe mos te ndryshojne)
+        const CMIMI_CLASSIC = 350;
+        const CMIMI_DOUBLE = 500;
+        const CMIMI_VEGGIE = 300;
+        const CMIMI_PATATE = 150;
+        const CMIMI_ONION = 150;
+        const CMIMI_COLA = 100;
+        const CMIMI_FANTA = 100;
+        const CMIMI_UJE = 50;
+
+        // Ky funksion llogarit automatikisht cmimin ne kohe reale kur klienti ndryshon sasite
+        function llogaritTotalin() {
+            // Marrim sasite aktuale nga inputet duke i kthyer ne numra me parseInt()
+            // Nese fusha eshte bosh, perdorim '0' si vlere rezerve (|| 0)
+            let sasiClassic = parseInt(document.getElementById("sasi_classic").value) || 0;
+            let sasiDouble = parseInt(document.getElementById("sasi_double").value) || 0;
+            let sasiVeggie = parseInt(document.getElementById("sasi_veggie").value) || 0;
+            let sasiPatate = parseInt(document.getElementById("sasi_patate").value) || 0;
+            let sasiOnion = parseInt(document.getElementById("sasi_onion").value) || 0;
+            let sasiCola = parseInt(document.getElementById("sasi_cola").value) || 0;
+            let sasiFanta = parseInt(document.getElementById("sasi_fanta").value) || 0;
+            let sasiUje = parseInt(document.getElementById("sasi_uje").value) || 0;
+
+            // Llogaritja e shumes totale duke shumezuar sasine me cmimin per cdo produkt
+            let nentotali = (sasiClassic * CMIMI_CLASSIC) +
+                             (sasiDouble * CMIMI_DOUBLE) +
+                             (sasiVeggie * CMIMI_VEGGIE) +
+                             (sasiPatate * CMIMI_PATATE) +
+                             (sasiOnion * CMIMI_ONION) +
+                             (sasiCola * CMIMI_COLA) +
+                             (sasiFanta * CMIMI_FANTA) +
+                             (sasiUje * CMIMI_UJE);
+
+            let ulja = 0; // Ne fillim ulja eshte zero
+
+            // KONTROLLI I OFERTES (Nese nentotali kalon 1500 Leke, merr 10% ulje)
+            if (nentotali > 1500) {
+                ulja = nentotali * 0.10; // Llogarit 10% e shumes
+            }
+
+            // Totali final eshte nentotali minus uljen e fituar
+            let totaliFinal = nentotali - ulja;
+
+            // Përditësojmë pamjen e faturës në HTML në kohë reale
+            document.getElementById("fatura_nentotali").innerHTML = nentotali + " Lekë";
+            document.getElementById("fatura_ulja").innerHTML = "-" + ulja + " Lekë";
+            document.getElementById("fatura_totali").innerHTML = totaliFinal + " Lekë";
+
+            // Kthejme te dhenat qe t'i perdorim edhe te funksioni i dergimit te porosise
+            return {
+                nentotali: nentotali,
+                ulja: ulja,
+                totaliFinal: totaliFinal,
+                detajet: {
+                    classic: sasiClassic,
+                    double: sasiDouble,
+                    veggie: sasiVeggie,
+                    patate: sasiPatate,
+                    onion: sasiOnion,
+                    cola: sasiCola,
+                    fanta: sasiFanta,
+                    uje: sasiUje
+                }
+            };
+        }
+
+        // Ky eshte funksioni qe aktivizohet kur shtypim butonin "Dergo Porosinë"
+        function dergoPorosine() {
+            // Marrim te dhenat e klienteve
+            let telefoni = document.getElementById("telefoni").value;
+            let adresa = document.getElementById("adresa").value;
+
+            // Therrasim funksionin e llogaritjes per te marrë te dhenat e faturës aktuale
+            let fatura = llogaritTotalin();
+
+            // Kontrollojme nese klienti nuk ka zgjedhur asnje produkt (pra totali eshte 0)
+            if (fatura.nentotali === 0) {
+                shfaqKutine(
+                    "Shporta është bosh! 🛒", 
+                    "Ju lutem zgjidhni të paktën një produkt nga menuja përpara se të dërgoni porosinë."
+                );
+                return; // Ndalon ekzekutimin e metejshem te kodit
+            }
+
+            // Kontrollojme nese fusha e Telefonit ose Adreses eshte lene bosh (Pa u mbushur)
+            if (telefoni === "" || adresa === "") {
+                shfaqKutine(
+                    "Mungojnë të dhëna! ⚠️", 
+                    "Kujdes! Ju lutem plotësoni Numrin e Telefonit dhe shkruani Adresën që të mund të sjellim porosinë."
+                );
+                return; // Ndalon ekzekutimin e metejshem te kodit
+            }
+
+            // Ndertojme tekstin e detajuar te fatures qe do t'i shfaqet klientit te dritarja finale
+            let detajetPorosise = "<h4><b>Detajet e Porosisë suaj:</b></h4><ul style='padding-left: 20px;'>";
+            
+            // Shtojme produktet ne fature vetem nese sasia e tyre eshte me e madhe se 0
+            if (fatura.detajet.classic > 0) detajetPorosise += "<li>" + fatura.detajet.classic + "x Madi Classic (" + (fatura.detajet.classic * CMIMI_CLASSIC) + " Lekë)</li>";
+            if (fatura.detajet.double > 0) detajetPorosise += "<li>" + fatura.detajet.double + "x Double Trouble (" + (fatura.detajet.double * CMIMI_DOUBLE) + " Lekë)</li>";
+            if (fatura.detajet.veggie > 0) detajetPorosise += "<li>" + fatura.detajet.veggie + "x Madi Veggie (" + (fatura.detajet.veggie * CMIMI_VEGGIE) + " Lekë)</li>";
+            if (fatura.detajet.patate > 0) detajetPorosise += "<li>" + fatura.detajet.patate + "x Patate të Skuqura (" + (fatura.detajet.patate * CMIMI_PATATE) + " Lekë)</li>";
+            if (fatura.detajet.onion > 0) detajetPorosise += "<li>" + fatura.detajet.onion + "x Onion Rings (" + (fatura.detajet.onion * CMIMI_ONION) + " Lekë)</li>";
+            if (fatura.detajet.cola > 0) detajetPorosise += "<li>" + fatura.detajet.cola + "x Coca-Cola (" + (fatura.detajet.cola * CMIMI_COLA) + " Lekë)</li>";
+            if (fatura.detajet.fanta > 0) detajetPorosise += "<li>" + fatura.detajet.fanta + "x Fanta (" + (fatura.detajet.fanta * CMIMI_FANTA) + " Lekë)</li>";
+            if (fatura.detajet.uje > 0) detajetPorosise += "<li>" + fatura.detajet.uje + "x Ujë (" + (fatura.detajet.uje * CMIMI_UJE) + " Lekë)</li>";
+            
+            detajetPorosise += "</ul><hr style='border: 1px dashed #eee;'>";
+
+            // Shtojme pjesen e llogaritjes se cmimit dhe zbritjes
+            detajetPorosise += "<p><b>Nëntotali:</b> " + fatura.nentotali + " Lekë</p>";
+            if (fatura.ulja > 0) {
+                detajetPorosise += "<p style='color: #28a745;'><b>Ulja e fituar (Oferta 10%):</b> -" + fatura.ulja + " Lekë</p>";
+            }
+            detajetPorosise += "<p style='font-size: 18px; color: #ff4742;'><b>TOTALI PËR T'U PAGUAR:</b> " + fatura.totaliFinal + " Lekë</p>";
+            detajetPorosise += "<hr style='border: 1px dashed #eee;'>";
+            
+            // Shenimet e kontaktit dhe dergimit
+            detajetPorosise += "<p><b>📞 Telefoni i kontaktit:</b> " + telefoni + "</p>";
+            detajetPorosise += "<p><b>📍 Adresa në Tiranë:</b> <i>" + adresa + "</i></p>";
+            detajetPorosise += "<p style='font-weight: bold; text-align: center; margin-top: 15px; color: #ffb800;'>🛵 Motoristi yni do t'ju telefonojë sapo të niset!</p>";
+
+            // Shfaqim dritaren e bukur modale me te gjitha informacionet e llogaritura
+            shfaqKutine("🍔 Faleminderit! Porosia u pranua.", detajetPorosise);
+        }
+
+        // Funksioni qe ben te dukshme Kutine e Mesazhit (Modal-in)
+        function shfaqKutine(titulli, teksti) {
+            // Gjen elementet ne HTML
+            document.getElementById("titulliMesazhit").innerHTML = titulli;
+            document.getElementById("tekstiMesazhit").innerHTML = teksti;
+            // Ndryshon dizajnin nga 'display: none' ne 'display: flex' per ta shfaqur ne ekran
+            document.getElementById("KutiaMesazhit").style.display = "flex";
+        }
+
+        // Funksioni qe fsheh Kutine e Mesazhit kur klikojme butonin "Ne rregull"
+        function mbyllMesazhin() {
+            // E kthen prape dizajnin ne 'display: none' per ta fshehur
+            document.getElementById("KutiaMesazhit").style.display = "none";
+            
+            // Fshim te dhenat nga formulari per te qene gati per porosine tjeter (vetem nese porosia ishte e suksesshme)
+            if (document.getElementById("titulliMesazhit").innerText.includes("pranua")) {
+                document.getElementById("formaPorosise").reset();
+                llogaritTotalin(); // Rithemelojme totalin ne 0
+            }
+        }
+    </script>
+
+</body>
+</html>
